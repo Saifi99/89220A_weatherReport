@@ -82,6 +82,51 @@ def plot_anomalies(
     fig.tight_layout()
     return fig
 
+def plot_anomaly_frame(
+    annual: pd.DataFrame,
+    city: str,
+    up_to_year: int,
+    baseline: tuple[int, int] = BASELINE,
+) -> Figure:
+    """Plot the annual anomaly of one city up to a given year.
+
+    The axes always cover the full period, so successive frames can be
+    shown one after the other as an animation.
+
+    Args:
+        annual: Annual data with columns ``city``, ``year`` and ``anomaly``.
+        city: City to plot.
+        up_to_year: Last year (inclusive) whose bar is drawn.
+        baseline: Baseline period, used only for the axis label.
+
+    Returns:
+        The matplotlib figure.
+    """
+    full = (
+        annual[annual["city"] == city]
+        .dropna(subset=["anomaly"])
+        .sort_values("year")
+    )
+    shown = full[full["year"] <= up_to_year]
+
+    fig, ax = plt.subplots(figsize=(10, 4.5))
+    colors = np.where(shown["anomaly"] >= 0, "#d6604d", "#4393c3")
+    ax.bar(shown["year"], shown["anomaly"], color=colors, width=0.8)
+
+    margin = 0.1 * (full["anomaly"].max() - full["anomaly"].min())
+    ax.set_xlim(full["year"].min() - 1, full["year"].max() + 1)
+    ax.set_ylim(full["anomaly"].min() - margin, full["anomaly"].max() + margin)
+    ax.axhline(0, color="grey", linewidth=0.8)
+    ax.text(0.02, 0.95, str(up_to_year), transform=ax.transAxes, va="top",
+            fontsize=22, fontweight="bold", color="grey")
+    ax.set(
+        title=f"{city}: annual temperature anomaly",
+        xlabel="Year",
+        ylabel=f"Anomaly vs {baseline[0]}-{baseline[1]} (°C)",
+    )
+    fig.tight_layout()
+    return fig
+
 
 def plot_warming_stripes(annual: pd.DataFrame, cities: list[str] | None = None) -> Figure:
     """Plot "warming stripes": one coloured stripe per year and city.
