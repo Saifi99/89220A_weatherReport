@@ -118,4 +118,54 @@ pytest
 
 ## Results
 
-*To be completed at the end of the project: main findings, trend per decade for each city, and heatwave frequency changes.*
+All figures below are produced by the code in `src/weather/` and discussed in `notebooks/analysis.ipynb`. Anomalies are measured against each city's 1961-1990 average.
+
+### Warming trend
+
+Every city shows a statistically significant warming trend between 1940 and 2025 (all p-values below 0.001):
+
+| City | Trend (°C per decade) | Approx. total warming 1940-2025 | R² |
+|---|---|---|---|
+| Milan | +0.31 ± 0.03 | +2.6 °C | 0.54 |
+| Cairo | +0.13 ± 0.03 | +1.1 °C | 0.19 |
+| Sydney | +0.13 ± 0.01 | +1.1 °C | 0.46 |
+| Reykjavik | +0.12 ± 0.03 | +1.0 °C | 0.14 |
+| Singapore | +0.11 ± 0.01 | +0.9 °C | 0.62 |
+
+Trends are slopes of a linear regression of annual mean temperature against year, with standard errors. Milan warms about two to three times faster than the other cities. The fit is tightest in Singapore, where year-to-year variability is small, and loosest in Reykjavik and Cairo, where it is large.
+
+![Warming trend per city](figures/trends.png)
+![Warming stripes](figures/warming_stripes.png)
+
+### Heatwaves
+
+A hot day is a day whose maximum temperature exceeds the 95th percentile of that calendar day in 1961-1990, and a heatwave is a run of at least 3 consecutive hot days. Average heatwave days per year:
+
+| City | 1960s | 1980s | 2010s | 2020s* |
+|---|---|---|---|---|
+| Milan | 9.3 | 9.2 | 43.0 | 65.3 |
+| Cairo | 9.2 | 4.7 | 17.1 | 62.5 |
+| Sydney | 3.4 | 2.2 | 8.4 | 12.7 |
+| Reykjavik | 10.7 | 3.6 | 17.1 | 11.5 |
+| Singapore | 3.0 | 7.0 | 64.1 | 210.7 |
+
+\*The 2020s cover only 2020-2025.
+
+Heatwave days are several times more frequent in recent decades than in the baseline decades, in every city except Reykjavik, where the increase peaked in the 2000s and is less consistent. Because thresholds are relative to each city's own climate, absolute values cannot be compared between cities: Singapore's temperature varies so little that a small warming moves most days above the threshold.
+
+![Heatwave days per decade](figures/heatwave_days_per_decade.png)
+
+### Heavy rainfall
+
+Heavy-rain days (precipitation above the 95th percentile of wet days in 1961-1990) increased in Singapore (about 14 days per year in the 1960s, 34 in the 2010s) and Reykjavik (about 10 to 13, and 23 in the 2020s). In Milan the change is small (about 6 to 7 days per year), and in Cairo heavy-rain days are almost non-existent. The signal is less consistent than for temperature.
+
+### Seasons
+
+The average seasonal cycle differs strongly between climates: Sydney's seasons are reversed relative to the northern hemisphere, Singapore has almost no seasonal cycle, Cairo has very hot summers, and Reykjavik stays cold throughout the year (see the climatology heatmap in the notebook).
+
+## Limitations
+
+- The data is a reanalysis (ERA5-based) on a grid, not station measurements. Precipitation in particular is model-derived, and the earliest years are less constrained by observations.
+- Heatwave and heavy-rain thresholds are relative to each city's 1961-1990 climate.
+- Only five cities were analysed, so the results do not give a global picture.
+- The 2020s are an incomplete decade.
