@@ -1,0 +1,1 @@
+"""Climate trend analysis of Open-Meteo historical weather data."""
